@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}View Victims{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title"><span class="icon">🩺</span> Victim Records</h1>
+    <p class="page-subtitle">All victims linked to crime incidents</p>
+  </div>
+  <a href="{{ url_for('add_victim') }}" class="btn btn-primary">➕ Add Victim</a>
+</div>
+
+<div class="table-wrapper">
+  <div class="table-toolbar">
+    <input type="text" class="table-search" id="searchInput" placeholder="🔍  Search victims..." oninput="filterTable()">
+    <span class="record-count" id="recordCount">{{ victims|length }} record(s)</span>
+  </div>
+
+  {% if victims %}
+  <table id="dataTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Crime ID</th>
+        <th>Crime Type</th>
+        <th>Date</th>
+        <th>Location</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for v in victims %}
+      <tr>
+        <td><span class="id-chip">#{{ v.victim_id }}</span></td>
+        <td><strong>{{ v.name }}</strong></td>
+        <td>{{ v.age }}</td>
+        <td><span class="id-chip">#{{ v.crime_id }}</span></td>
+        <td>{{ v.crime_type }}</td>
+        <td>{{ v.crime_date }}</td>
+        <td class="wrap">{{ v.location }}</td>
+        <td>
+          {% if v.status == 'Open' %}
+            <span class="badge badge-open">Open</span>
+          {% elif v.status == 'Under Investigation' %}
+            <span class="badge badge-inv">Under Investigation</span>
+          {% else %}
+            <span class="badge badge-cls">Closed</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">🩺</div>
+    <p>No victim records found.</p>
+    <a href="{{ url_for('add_victim') }}" class="btn btn-primary">Add First Victim</a>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+function filterTable() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const rows = document.querySelectorAll('#dataTable tbody tr');
+  let visible = 0;
+  rows.forEach(row => {
+    const match = row.innerText.toLowerCase().includes(q);
+    row.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  document.getElementById('recordCount').textContent = visible + ' record(s)';
+}
+</script>
+{% endblock %}

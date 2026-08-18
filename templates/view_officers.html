@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}View Officers{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title"><span class="icon">🛡️</span> Officer Roster</h1>
+    <p class="page-subtitle">All registered police officers and their case load</p>
+  </div>
+  <a href="{{ url_for('add_officer') }}" class="btn btn-primary">➕ Add Officer</a>
+</div>
+
+<div class="table-wrapper">
+  <div class="table-toolbar">
+    <input type="text" class="table-search" id="searchInput" placeholder="🔍  Search officers..." oninput="filterTable()">
+    <span class="record-count" id="recordCount">{{ officers|length }} record(s)</span>
+  </div>
+
+  {% if officers %}
+  <table id="dataTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <!-- <th>Badge No.</th> -->
+        <th>Name</th>
+        <th>Rank</th>
+        <th>Cases Assigned</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for o in officers %}
+      <tr>
+        <td><span class="id-chip">#{{ o.officer_id }}</span></td>
+        <!-- <td><span class="id-chip">{{ o.badge_no }}</span></td> -->
+        <td><strong>{{ o.name }}</strong></td>
+        <td><span class="badge badge-info">{{ o.officer_rank }}</span></td>
+        <td>
+          {% if o.cases_assigned > 0 %}
+            <span class="badge badge-open">{{ o.cases_assigned }} case(s)</span>
+          {% else %}
+            <span class="text-muted">—</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">👮</div>
+    <p>No officer records found.</p>
+    <a href="{{ url_for('add_officer') }}" class="btn btn-primary">Add First Officer</a>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+function filterTable() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const rows = document.querySelectorAll('#dataTable tbody tr');
+  let visible = 0;
+  rows.forEach(row => {
+    const match = row.innerText.toLowerCase().includes(q);
+    row.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  document.getElementById('recordCount').textContent = visible + ' record(s)';
+}
+</script>
+{% endblock %}

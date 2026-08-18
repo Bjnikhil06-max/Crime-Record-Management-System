@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- ── Page Header ── -->
+<div class="page-header">
+  <div>
+    <h1 class="page-title"><span class="icon">🏠</span> Dashboard</h1>
+    <p class="page-subtitle">Crime Records Management System — Overview</p>
+  </div>
+</div>
+
+<!-- ── Statistics Cards ── -->
+<div class="stats-grid">
+  <div class="stat-card red">
+    <div class="stat-label">Total Crimes</div>
+    <div class="stat-num text-danger">{{ stats.crimes }}</div>
+    <div class="stat-icon">📁</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Criminals on Record</div>
+    <div class="stat-num text-accent">{{ stats.criminals }}</div>
+    <div class="stat-icon">👤</div>
+  </div>
+  <div class="stat-card warn">
+    <div class="stat-label">Victims Recorded</div>
+    <div class="stat-num" style="color:var(--warn)">{{ stats.victims }}</div>
+    <div class="stat-icon">🩺</div>
+  </div>
+  <div class="stat-card green">
+    <div class="stat-label">Police Officers</div>
+    <div class="stat-num text-success" style="color:var(--success)">{{ stats.officers }}</div>
+    <div class="stat-icon">🛡️</div>
+  </div>
+</div>
+
+<!-- ── Quick Actions ── -->
+<div class="page-header" style="margin-top:0.5rem;">
+  <h2 class="page-title" style="font-size:1.2rem;">Quick Actions</h2>
+</div>
+
+<div class="action-grid">
+  <a href="{{ url_for('add_crime') }}" class="action-card" style="--card-accent:var(--danger);--card-accent-glow:var(--danger-glow)">
+    <div class="action-icon">➕</div>
+    <div class="action-title">Register Crime</div>
+    <div class="action-desc">Record a new crime incident into the system</div>
+  </a>
+  <a href="{{ url_for('add_criminal') }}" class="action-card">
+    <div class="action-icon">🔗</div>
+    <div class="action-title">Add Criminal</div>
+    <div class="action-desc">Link a criminal to an existing crime record</div>
+  </a>
+  <a href="{{ url_for('add_victim') }}" class="action-card" style="--card-accent:var(--warn);--card-accent-glow:var(--warn-glow)">
+    <div class="action-icon">🩺</div>
+    <div class="action-title">Add Victim</div>
+    <div class="action-desc">Register a victim associated with a crime</div>
+  </a>
+  <a href="{{ url_for('add_officer') }}" class="action-card" style="--card-accent:var(--success);--card-accent-glow:var(--success-glow)">
+    <div class="action-icon">🛡️</div>
+    <div class="action-title">Add Officer</div>
+    <div class="action-desc">Register a new police officer to the system</div>
+  </a>
+</div>
+
+<!-- ── View Records ── -->
+<div class="page-header" style="margin-top:1.25rem;">
+  <h2 class="page-title" style="font-size:1.2rem;">View Records</h2>
+</div>
+
+<div class="action-grid">
+  <a href="{{ url_for('view_crimes') }}" class="action-card">
+    <div class="action-icon">📋</div>
+    <div class="action-title">All Crimes</div>
+    <div class="action-desc">Browse and search crime records with officer assignments</div>
+  </a>
+  <a href="{{ url_for('view_criminals') }}" class="action-card">
+    <div class="action-icon">🗂️</div>
+    <div class="action-title">All Criminals</div>
+    <div class="action-desc">View criminals and their associated crime details</div>
+  </a>
+  <a href="{{ url_for('view_victims') }}" class="action-card">
+    <div class="action-icon">📑</div>
+    <div class="action-title">All Victims</div>
+    <div class="action-desc">View victim records linked to crime incidents</div>
+  </a>
+  <a href="{{ url_for('view_officers') }}" class="action-card">
+    <div class="action-icon">👮</div>
+    <div class="action-title">All Officers</div>
+    <div class="action-desc">View officer roster and case assignments</div>
+  </a>
+</div>
+
+{% endblock %}

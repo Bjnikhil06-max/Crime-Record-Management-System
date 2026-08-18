@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Register Crime{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title"><span class="icon">➕</span> Register Crime</h1>
+    <p class="page-subtitle">Add a new crime incident to the database</p>
+  </div>
+  <a href="{{ url_for('view_crimes') }}" class="btn btn-ghost">← Back to Crimes</a>
+</div>
+
+<div class="form-card">
+  <form method="POST" action="{{ url_for('add_crime') }}" onsubmit="return validateForm()">
+
+    <div class="form-section-title">Crime Details</div>
+
+    <div class="form-group">
+      <label for="type">Crime Type *</label>
+      <select id="type" name="type" required>
+        <option value="" disabled selected>Select crime type…</option>
+        <option>Theft</option>
+        <option>Robbery</option>
+        <option>Assault</option>
+        <option>Murder</option>
+        <option>Fraud</option>
+        <option>Cybercrime</option>
+        <option>Kidnapping</option>
+        <option>Vandalism</option>
+        <option>Drug Possession</option>
+        <option>Domestic Violence</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="date">Date of Crime *</label>
+        <input type="date" id="date" name="date" required>
+      </div>
+      <div class="form-group">
+        <label for="status">Status *</label>
+        <select id="status" name="status" required>
+          <option value="Open">Open</option>
+          <option value="Under Investigation">Under Investigation</option>
+          <option value="Closed">Closed</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="location">Location *</label>
+      <input type="text" id="location" name="location" placeholder="e.g. Anna Nagar, Chennai" required>
+    </div>
+
+    <div class="form-section-title">Officer Assignment (Optional)</div>
+
+    <div class="form-group">
+      <label for="officer_id">Assign Officer</label>
+      <select id="officer_id" name="officer_id">
+        <option value="">— Not assigned yet —</option>
+        {% for o in officers %}
+        <option value="{{ o.officer_id }}">{{ o.name }} ({{ o.rank }})</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="flex-gap mt-2">
+      <button type="submit" class="btn btn-primary">💾 Save Crime Record</button>
+      <a href="{{ url_for('view_crimes') }}" class="btn btn-ghost">Cancel</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Set max date to today
+  document.getElementById('date').max = new Date().toISOString().split('T')[0];
+
+  function validateForm() {
+    const type     = document.getElementById('type').value;
+    const date     = document.getElementById('date').value;
+    const location = document.getElementById('location').value.trim();
+    if (!type || !date || !location) {
+      alert('Please fill in all required fields.');
+      return false;
+    }
+    return true;
+  }
+</script>
+{% endblock %}

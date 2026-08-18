@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CRMS{% endblock %} — Crime Records Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- ── Top Navigation Bar ── -->
+  <header class="topbar">
+    <a href="{{ url_for('index') }}" class="topbar-brand">
+      <div class="brand-icon">🔎</div>
+      <span class="brand-text">CR<span>MS</span></span>
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}"          {% if request.endpoint == 'index'          %}class="active"{% endif %}>🏠 Dashboard</a></li>
+        <li><a href="{{ url_for('view_crimes') }}"    {% if 'crime'   in request.endpoint        %}class="active"{% endif %}>📁 Crimes</a></li>
+        <li><a href="{{ url_for('view_criminals') }}" {% if 'criminal' in request.endpoint       %}class="active"{% endif %}>👤 Criminals</a></li>
+        <li><a href="{{ url_for('view_victims') }}"   {% if 'victim'   in request.endpoint       %}class="active"{% endif %}>🩺 Victims</a></li>
+        <li><a href="{{ url_for('view_officers') }}"  {% if 'officer'  in request.endpoint       %}class="active"{% endif %}>🛡️ Officers</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ── Flash Messages ── -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">
+            {% if category == 'success' %}✅{% else %}❌{% endif %}
+            {{ message }}
+            <button class="flash-close" onclick="this.parentElement.remove()">✕</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- ── Page Content ── -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer>
+    CRIME RECORDS MANAGEMENT SYSTEM &nbsp;|&nbsp; DBMS Project &nbsp;|&nbsp; &copy; 2024
+  </footer>
+
+  <script>
+    // Auto-dismiss flash messages after 4 seconds
+    setTimeout(() => {
+      document.querySelectorAll('.flash').forEach(el => el.remove());
+    }, 4000);
+  </script>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

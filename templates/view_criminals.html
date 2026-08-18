@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}View Criminals{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title"><span class="icon">👤</span> Criminal Records</h1>
+    <p class="page-subtitle">All criminals linked to crime incidents</p>
+  </div>
+  <a href="{{ url_for('add_criminal') }}" class="btn btn-primary">➕ Add Criminal</a>
+</div>
+
+<div class="table-wrapper">
+  <div class="table-toolbar">
+    <input type="text" class="table-search" id="searchInput" placeholder="🔍  Search criminals..." oninput="filterTable()">
+    <span class="record-count" id="recordCount">{{ criminals|length }} record(s)</span>
+  </div>
+
+  {% if criminals %}
+  <table id="dataTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Crime ID</th>
+        <th>Crime Type</th>
+        <th>Crime Date</th>
+        <th>Location</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for cr in criminals %}
+      <tr>
+        <td><span class="id-chip">#{{ cr.criminal_id }}</span></td>
+        <td><strong>{{ cr.name }}</strong></td>
+        <td>{{ cr.age }}</td>
+        <td>
+          {% if cr.gender == 'Male' %}
+            <span class="badge badge-male">Male</span>
+          {% elif cr.gender == 'Female' %}
+            <span class="badge badge-female">Female</span>
+          {% else %}
+            <span class="badge badge-other">Other</span>
+          {% endif %}
+        </td>
+        <td><span class="id-chip">#{{ cr.crime_id }}</span></td>
+        <td>{{ cr.crime_type }}</td>
+        <td>{{ cr.crime_date }}</td>
+        <td class="wrap">{{ cr.location }}</td>
+        <td>
+          {% if cr.status == 'Open' %}
+            <span class="badge badge-open">Open</span>
+          {% elif cr.status == 'Under Investigation' %}
+            <span class="badge badge-inv">Under Investigation</span>
+          {% else %}
+            <span class="badge badge-cls">Closed</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">👤</div>
+    <p>No criminal records found.</p>
+    <a href="{{ url_for('add_criminal') }}" class="btn btn-primary">Add First Criminal</a>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+function filterTable() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const rows = document.querySelectorAll('#dataTable tbody tr');
+  let visible = 0;
+  rows.forEach(row => {
+    const match = row.innerText.toLowerCase().includes(q);
+    row.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  document.getElementById('recordCount').textContent = visible + ' record(s)';
+}
+</script>
+{% endblock %}
