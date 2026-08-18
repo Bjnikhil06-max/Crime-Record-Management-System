@@ -1,10 +1,10 @@
-# 🔎 Crime Records Management System (CRMS)
+#  Crime Records Management System (CRMS)
 
 > A full-stack web application for managing crime records, criminal profiles, victim data, and police officer assignments — built as a Final Year College Project.
 
 ---
 
-## 📋 Table of Contents
+##  Table of Contents
 
 - [Description](#description)
 - [Features](#features)
@@ -18,26 +18,26 @@
 
 ---
 
-## 📝 Description
+##  Description
 
 The Crime Records Management System (CRMS) is a web-based application that allows police departments or administrative bodies to manage crime data digitally. It replaces manual paperwork with a clean, structured database-driven interface. Officers can register crimes, link criminals and victims to incidents, and track the investigation status of each case.
 
 ---
 
-## ✅ Features
+##  Features
 
-- 📁 **Crime Management** — Register crime incidents with type, date, location, and status
-- 👤 **Criminal Records** — Add criminals and link them to crimes
-- 🩺 **Victim Records** — Record victim details associated with crimes
-- 🛡️ **Officer Management** — Maintain a roster of police officers with badge numbers
-- 🔗 **Investigations** — Assign investigating officers to crime cases
-- 🔍 **Live Search** — Filter any table by keyword in real-time
-- 📊 **Dashboard** — Summary statistics for all records
-- 🎨 **Dark UI** — Professional law-enforcement themed interface
+-  **Crime Management** — Register crime incidents with type, date, location, and status
+-  **Criminal Records** — Add criminals and link them to crimes
+-  **Victim Records** — Record victim details associated with crimes
+-  **Officer Management** — Maintain a roster of police officers with badge numbers
+-  **Investigations** — Assign investigating officers to crime cases
+-  **Live Search** — Filter any table by keyword in real-time
+-  **Dashboard** — Summary statistics for all records
+-  **Dark UI** — Professional law-enforcement themed interface
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 | Layer      | Technology              |
 |------------|-------------------------|
@@ -49,7 +49,7 @@ The Crime Records Management System (CRMS) is a web-based application that allow
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 crms/
@@ -76,7 +76,7 @@ crms/
 
 ---
 
-## 🗄️ Database Schema
+##  Database Schema
 
 ```
 crime_db
@@ -89,7 +89,7 @@ crime_db
 
 ---
 
-## ⚙️ Setup Instructions
+##  Setup Instructions
 
 ### Prerequisites
 
@@ -155,7 +155,7 @@ DB_CONFIG = {
 
 ---
 
-## ▶️ How to Run
+## ▶ How to Run
 
 ```bash
 # From the project folder:
@@ -172,7 +172,7 @@ You should see the CRMS Dashboard with statistics loaded from the database.
 
 ---
 
-## 🖼️ Screenshots
+##  Screenshots
 
 > *(Replace placeholders below with actual screenshots after running the project)*
 
@@ -185,7 +185,7 @@ You should see the CRMS Dashboard with statistics loaded from the database.
 
 ---
 
-## 🔍 Sample SQL Queries
+##  Sample SQL Queries
 
 ```sql
 -- 1. All crimes with assigned officer
@@ -210,14 +210,14 @@ LEFT JOIN Police_Officer po ON i.officer_id = po.officer_id;
 
 ---
 
-## 👨‍💻 Author
+## 👨 Author
 
 - **Project**: Crime Records Management System
-- **Course**: B.E. / B.Tech — Final Year Project
+- **Course**: B.E. / B.Tech — 2nd Year Project
 - **Year**: 2024–2025
 
 ---
 
-## 📄 License
+##  License
 
-This project is developed for educational purposes as a final year college project.
+This project is developed for educational purposes as a college project.
